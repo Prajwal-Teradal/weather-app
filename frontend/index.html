@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Search Header -->
+        <div class="search-header">
+            <div class="search-box">
+                <div class="search-group">
+                    <label>City</label>
+                    <input type="text" id="cityInput" placeholder="Enter city" value="">
+                </div>
+                
+                <div class="search-group">
+                    <label>Forecast Days</label>
+                    <select id="daysInput">
+                        <option value="">Select days</option>
+                        <option value="1">1 Day</option>
+                        <option value="2">2 Days</option>
+                        <option value="3">3 Days</option>
+                        <option value="4">4 Days</option>
+                        <option value="5">5 Days</option>
+                        <option value="6">6 Days</option>
+                        <option value="7">7 Days</option>
+                        <option value="8">8 Days</option>
+                        <option value="9">9 Days</option>
+                        <option value="10">10 Days</option>
+                        <option value="11">11 Days</option>
+                        <option value="12">12 Days</option>
+                        <option value="13">13 Days</option>
+                        <option value="14">14 Days</option>
+                    </select>
+                </div>
+
+                <button class="btn-get-weather" id="searchBtn">Get Weather</button>
+                <button class="btn-refresh" id="refreshBtn">Refresh</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <!-- Results Title -->
+            <div class="results-title" id="resultsTitle" style="display: none;">
+                Results for <span id="resultCity"></span>
+            </div>
+
+            <!-- Current Weather Section -->
+            <div class="weather-container">
+                <div class="weather-main">
+                    <div class="weather-icon-left" id="weatherIcon">
+                        <svg viewBox="0 0 100 100" class="icon sunny">
+                            <circle cx="50" cy="50" r="25" fill="#FFD700"/>
+                        </svg>
+                    </div>
+
+                    <div class="temperature-center">
+                        <span id="temperature">--°</span>
+                    </div>
+
+                    <div class="weather-info-right">
+                        <h2>Weather</h2>
+                        <p id="dayTime">--</p>
+                        <p id="condition" class="condition-text">--</p>
+                    </div>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="info-cards">
+                    <div class="info-card">
+                        <span class="card-label">Location</span>
+                        <span class="card-value" id="locationValue">--</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-label">Condition</span>
+                        <span class="card-value" id="conditionValue">--</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-label">Region</span>
+                        <span class="card-value" id="regionValue">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast Section -->
+            <div class="forecast-section">
+                <h3 id="forecastTitle">Forecast</h3>
+                <div class="forecast-grid" id="forecastGrid">
+                    <!-- Forecast cards will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loader" id="loader" style="display: none;"></div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
